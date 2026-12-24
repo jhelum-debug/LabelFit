@@ -1,7 +1,7 @@
 <p align="center"><img src="assets/logo.svg" alt="LabelFit — Designed to fit. Printed to scale." width="640"></p>
 
 <p align="center"><strong>Precision Label Designer</strong><br>Custom-size labels. Efficient A4 layouts. Offline printing.</p>
-<p align="center"><a href="index.html">Source</a> · <a href="#quick-start">Quick start</a> · <a href="#features">Features</a> · <a href="docs/PRINTING.md">Printing guide</a></p>
+<p align="center"><a href="index.html">Source</a> · <a href="#installation-and-running-labelfit">Installation &amp; run</a> · <a href="#quick-start">Quick start</a> · <a href="#features">Features</a> · <a href="docs/PRINTING.md">Printing guide</a></p>
 
 ## Overview
 
@@ -34,6 +34,79 @@ LabelFit is a standalone browser-based tool for creating physical labels for she
 | Network | None for local HTML operation |
 
 On Android, extract the folder and open the HTML file in a compatible browser using a file manager. Local HTML and print support varies by browser and device; Android installation and printing have not been verified. Desktop use is recommended for printing. This is not an APK or installed native application.
+
+## Installation and running LabelFit
+
+[**Download LabelFit (ZIP)**](https://github.com/jhelum-debug/LabelFit/archive/refs/heads/main.zip)
+
+LabelFit does not require an installer, account, build step, Python or Node.js for normal desktop use.
+
+### Windows
+
+1. Download the ZIP using the link above.
+2. Right-click `LabelFit-main.zip` and select **Extract All**.
+3. Open the extracted `LabelFit-main` folder.
+4. Double-click `index.html`, or right-click it and choose **Open with → Chrome / Edge**.
+5. The application opens in your browser and can be used offline.
+
+### macOS and Linux
+
+1. Download and extract the ZIP into your Documents or Downloads folder.
+2. Open `LabelFit-main/index.html` in a modern browser.
+3. Alternatively, from a terminal with Git installed:
+
+```bash
+git clone https://github.com/jhelum-debug/LabelFit.git
+cd LabelFit
+```
+
+Open `index.html` using your file manager. No build is necessary.
+
+### Android phone or tablet
+
+1. Download and extract the ZIP using your file manager.
+2. Open `LabelFit-main/index.html` with a compatible browser.
+3. If local HTML opening is unsupported, use the Termux method below.
+
+### Android — Termux method
+
+Install Termux from its [official distribution sources](https://github.com/termux/termux-app#installation), then run:
+
+```bash
+pkg update
+pkg install git python -y
+git clone https://github.com/jhelum-debug/LabelFit.git
+cd LabelFit
+python -m http.server 8080 --bind 127.0.0.1
+```
+
+Open **[http://127.0.0.1:8080](http://127.0.0.1:8080)** in your Android browser. Keep the Termux server running while using LabelFit. Stop it with Ctrl+C.
+
+For subsequent sessions:
+
+```bash
+cd ~/LabelFit
+python -m http.server 8080 --bind 127.0.0.1
+```
+
+To update a previously cloned copy, stop the server and run `git pull` from the LabelFit folder, provided you have no conflicting local edits.
+
+### First use and printing
+
+Measure your target surface, enter width and height, choose the units, enter label text and quantity, then select **Add label**. Review the A4 preview and choose **Print / Save PDF**. Set A4 portrait, 100% / actual size, no margins, and disable headers and footers. Measure a 50 × 50 mm test print before bulk printing.
+
+### Troubleshooting
+
+| Problem | Action |
+|---|---|
+| HTML opens as text | Use Open with and select a browser, not a text editor. |
+| Android cannot open a local file | Use the Termux local server instructions. |
+| Localhost page does not load | Confirm the server is running and the URL uses port 8080. |
+| Address already in use | Stop the previous server or use another port in both the command and URL. |
+| Printed size is wrong | Disable fit-to-page and driver scaling; print and measure the test label. |
+| Saved labels are missing | Use the same browser and URL or file location; check whether site data was cleared. |
+
+Android browser compatibility and actual printer output remain unverified for this package. Termux is optional and the application is not a native APK.
 
 ## Features
 
